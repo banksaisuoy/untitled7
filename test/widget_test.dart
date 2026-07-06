@@ -1,30 +1,35 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:untitled7/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+  testWidgets('Dashboard UI renders correctly', (WidgetTester tester) async {
     // Build our app and trigger a frame.
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Verify that the title "Overview" is present
+    expect(find.text('Overview'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Verify that mock data "Total Users" is present
+    expect(find.text('Total Users'), findsOneWidget);
+    expect(find.text('12,345'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Verify that "Recent Activity" is present
+    expect(find.text('Recent Activity'), findsOneWidget);
+
+    // Test interacting with a button (the list tile user)
+    // There are GlassCards present.
+    expect(find.byType(GlassCard), findsWidgets);
+
+    // Tap on an InteractiveButton (a list item)
+    final interactableBtn = find.text('Alice Smith');
+    expect(interactableBtn, findsOneWidget);
+
+    await tester.tap(interactableBtn);
+    await tester.pumpAndSettle(); // Allow snackbar to appear
+
+    // Verify Snackbar appears
+    expect(find.text('Clicked on Alice Smith'), findsOneWidget);
   });
 }
